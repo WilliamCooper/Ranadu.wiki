@@ -2,7 +2,7 @@ Welcome to the Ranadu wiki!
 
 The functions in this package provide R access to the netCDF files produced by the NCAR/EOL Research Aviation Facility. Those files contain measurements made in field campaigns that use the NSF research aircraft operated by NCAR, consisting of a C-130 and a Gulfstream V. A list of recent projects is available at <http://www.eol.ucar.edu/all-field-projects-and-deployments/>, and data requests can be made via links on that page.
 
-The standard data archives consist of netCDF files that contain a set of measurements each second during a flight. The Ranadu functions produce R data.frames containing subsets of those measurements and then facilitate plotting and analyses using those data.frames. This link Ranadu-functions provides a list of the functions. There are several groups that serve different purposes:
+The standard data archives consist of netCDF files that contain a set of measurements each second during a flight. The Ranadu functions produce R data.frames containing subsets of those measurements and then facilitate plotting and analyses using those data.frames. [[This link | Ranadu-functions]] provides a list of the functions. There are several groups that serve different purposes:
 
 1. Functions for data access: getNetCDF(), standardVariables(), setVariableList(), TimeRoutines()
 
