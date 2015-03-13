@@ -1,42 +1,44 @@
 # List of Functions #
 
+Reference: Many of the functions below, denoted by "*", are based on algorithms described in [this document](https://drive.google.com/open?id=0B1kIUH45ca5Ab2Z6cld1M1cydjA&authuser=0).
+
 1. [[AdiabaticTandLWC|AdiabaticTandLWC]]: For adiabatic ascent, calculates the temperature and liquid water content at specified levels
-1. AirTemperature: Implements the algorithm for calculating ambient air temperature from measurements, with inclusion of the correction for dynamic heating.
-1. BoltonEquivalentPotentialTemperature: Calculates equivalent potential temperature using the Bolton equation.
-1. ButterworthFilter: Simple implementation of a filter, duplicating the filter used by the program that produced the netCDF file.
-1. ComplementaryFilter: A duplication of the filter used in original processing that combined low-pass measurements from GPS and high-pass measurements from an inertial system to provide a representation of wind that has the long-term stability of GPS combined with the fast response of an inertial system.
-1. CorrectPitch: Applies a correction to measured pitch based on the Schuler oscillation as represented by the difference between ground speeds measured by GPS and by the inertial system providing the measurement of pitch.
-1. DPfromE: Given the water vapor pressure, calculates the dew point. Uses the Murphy-Koop representation of equilibrium water vapor pressure as a function of temperature.
+1. AirTemperature: Implements the algorithm for calculating ambient air temperature from measurements, with inclusion of the correction for dynamic heating.(*, Section 4.4)
+1. BoltonEquivalentPotentialTemperature: Calculates equivalent potential temperature using the Bolton equation. (*, Section 4.6)
+1. ButterworthFilter: Simple implementation of a filter, duplicating the filter used by the program that produced the netCDF file. (*, Section 3.4)
+1. ComplementaryFilter: A duplication of the filter used in original processing that combined low-pass measurements from GPS and high-pass measurements from an inertial system to provide a representation of wind that has the long-term stability of GPS combined with the fast response of an inertial system. (*, Section 3.4)
+1. CorrectPitch: Applies a correction to measured pitch based on the Schuler oscillation as represented by the difference between ground speeds measured by GPS and by the inertial system providing the measurement of pitch. See [this presentation](https://drive.google.com/file/d/0B1kIUH45ca5AQ1ZCd1dIaHQ4UHc/view?usp=sharing).
+1. DPfromE: Given the water vapor pressure, calculates the dew point. Uses the Murphy-Koop representation of equilibrium water vapor pressure as a function of temperature. (*, Section 4.5).
 1. DataDirectory: A convenience function providing the directory in which data reside on different systems, so that code can be written that is portable among systems. (May need modification for new systems.)
-1. DemingFit: Implements a fit that minimizes the distance between points and a fitted line, treating pairs of measurements equally in the fit (in contrast to standard regression, treating one as a function of the other).
-1. EquivalentPotentialTemperature: An implementation of the Davies-Jones (2009) formula for pseudo-adiabatic equivalent potential temperature.
-1. GV_AOAfromRadome: Calculates the angle of attack on the GV aircraft given the pressure measurements on the radome.
-1. GV_YawFromRadome: Calculates the sideslip angle on the GV aircraft given the pressure measurements on the radome.
-1. Gravity: A representation of the acceleration of gravity as a function of latitude and altitude.
-1. KingProbe: Calculates the liquid water content sensed by a CSIRO (King) sensor, with correction for the power required in clear air.
+1. DemingFit: Implements a fit that minimizes the distance between points and a fitted line, treating pairs of measurements equally in the fit (in contrast to standard regression, treating one as a function of the other). See the description [here](https://drive.google.com/file/d/0B1kIUH45ca5Aei1oeUZDejlSM2M/view?usp=sharing).
+1. EquivalentPotentialTemperature: An implementation of the Davies-Jones (2009) formula for pseudo-adiabatic equivalent potential temperature. (*, Section 4.6)
+1. GV_AOAfromRadome: Calculates the angle of attack on the GV aircraft given the pressure measurements on the radome. (*, Section 4.7.1)
+1. GV_YawFromRadome: Calculates the sideslip angle on the GV aircraft given the pressure measurements on the radome. (*, Section 4.7.1)
+1. Gravity: A representation of the acceleration of gravity as a function of latitude and altitude. (*, Section 1.3)
+1. KingProbe: Calculates the liquid water content sensed by a CSIRO (King) sensor, with correction for the power required in clear air. (*, Section 5.1)
 1. LagrangeInterpolate: Standard implementation of Lagrange interpolation.
-1. MachNumber: From pressure, dynamic pressure, and humidity, calculate the Mach number representing the flight speed.
-1. MixingRatio: Simple calculation of water vapor mixing ratio as implemented in the original processing.
-1. MurphyKoop: A function that provides the equilibrium water vapor pressure as a function of temperature, following the formulation of Murphy and Koop (2005), with optional "enhancement factor" arising from the ambient pressure. 
-1. MurphyKoopIce: Similar to MurphyKoop but for equilibrium over ice.
-1. PCorFunction: The pressure-correction functions applied to NCAR aircraft to account for the static defect in measured pressure and dynamic pressure.
-1. PotentialTemperature: Standard calculation of potential temperature, with an option to apply a correction for moist air properties.
-1. PressureAltitude: Standard formula for pressure altitude, ICAO standard atmosphere.
-1. RecoveryFactor: The formulas used to correct temperature sensors for the effect of dynamic heating.
+1. MachNumber: From pressure, dynamic pressure, and humidity, calculate the Mach number representing the flight speed. (*, Section 4.7.1)
+1. MixingRatio: Simple calculation of water vapor mixing ratio as implemented in the original processing. (*, Section 4.5)
+1. MurphyKoop: A function that provides the equilibrium water vapor pressure as a function of temperature, following the formulation of Murphy and Koop (2005), with optional "enhancement factor" arising from the ambient pressure. (*, Section 4.5)
+1. MurphyKoopIce: Similar to MurphyKoop but for equilibrium over ice. (*, Section 4.5)
+1. PCorFunction: The pressure-correction functions applied to NCAR aircraft to account for the static defect in measured pressure and dynamic pressure. (*, Section 4.3)
+1. PotentialTemperature: Standard calculation of potential temperature, with an option to apply a correction for moist air properties. (*, Section 4.6)
+1. PressureAltitude: Standard formula for pressure altitude, International Standard Atmosphere. (*, Section 3.3)
+1. RecoveryFactor: The formulas used to correct temperature sensors for the effect of dynamic heating. (*, Section 4.4)
 1. RossbyEquivalentPotentialTemperature: Implementation of the original formula for equivalent potential temperature. See also BoltonEquivalentPotentialTemperature and EquivalentPotentialTemperature for other representations.
-1. SkewTSounding: Plot measurements of temperature and humidity on a skew-T background. The background was generated by code outside this package, and plots are superimposed on that background. It was generated with modern representation of equilibrium water vapor pressure (Murphy Koop) and using full entropy-preserving trajectories with specific heats and gas constant dependent on humidity, and was checked by comparison to the formula of Davies-Jones, so the plot may differ in minor ways from standard plots. A separate github repository, WilliamCooper/SkewT.git, contains the code that generated the background.
-1. SpecificHeats: A representation of the specific heats and gas constant for moist air.
-1. StandardConstant: Returns a set of constants used in processing data from research aircraft.
+1. SkewTSounding: Plot measurements of temperature and humidity on a skew-T background. The background was generated by code outside this package, and plots are superimposed on that background. It was generated with modern representation of equilibrium water vapor pressure (Murphy and Koop, 2005) and using full entropy-preserving trajectories with specific heats and gas constant dependent on humidity, and was checked by comparison to the formula of Davies-Jones (2009), so the plot may differ in minor ways from standard plots. A separate github repository, WilliamCooper/SkewT.git, contains the code that generated the background.
+1. SpecificHeats: A representation of the specific heats and gas constant for moist air. (*, Section 4.4, pp. 37--38)
+1. StandardConstant: Returns a set of constants used in processing data from research aircraft. (*, Section 1.3)
 1. TellAbout: Simple functions to describe R objects and attributes of measurements.
-1. TrueAirspeed:The standard equation for true airspeed in terms of Mach number and temperature.
+1. TrueAirspeed:The standard equation for true airspeed in terms of Mach number and temperature. (*, Section 4.7)
 1. ValueOf: Quick look-up of values in the data.frame.
 1. ValueOfAll: Like ValueOf but for all measurements in the data.frame at a specified time.
-1. VirtualPotentialTemperature: Standard calculation of virtual potential temperature, with optional adjustment of the specific heats and gas constant for moist air. 
-1. VirtualTemperature: Standard calculation of virtual temperature.
-1. WetEquivalentPotentialTemperature: The wet-equivalent potential temperature as defined by Paluch (1978); see also Emanual (1994).
-1. WindProcessor: An implementation of the calculation of wind from basic measurements, incorporating transformations among reference frames and combination of the relative wind and the ground track to obtain wind with reference to the Earth coordinate system. The algorithms are as documented in RAF Bulletin 23.
+1. VirtualPotentialTemperature: Standard calculation of virtual potential temperature, with optional adjustment of the specific heats and gas constant for moist air. (*, Section 4.6)
+1. VirtualTemperature: Standard calculation of virtual temperature. (*, Section 4.6)
+1. WetEquivalentPotentialTemperature: The wet-equivalent potential temperature as defined by Paluch (1978); see also Emanual (1994). (*, Section 4.6)
+1. WindProcessor: An implementation of the calculation of wind from basic measurements, incorporating transformations among reference frames and combination of the relative wind and the ground track to obtain wind with reference to the Earth coordinate system. The algorithms are as documented in [RAF Bulletin 23](https://www.eol.ucar.edu/raf/Bulletins/bulletin23.html).
 1. binStats: A convenience function for binning measurements of one variable in bins of another, then calculating means and standard deviations for the bins. Useful for constructing error-bar plots.
-1. calcAttack: A function that returns the angle of attack that would be present in the absence of vertical wind. Useful for determining sensitivity coefficients of the angle of attack.
+1. calcAttack: A function that returns the angle of attack that would be present in the absence of vertical wind. Useful for determining sensitivity coefficients for the angle of attack.
 1. getAttributes: List the attributes of a data.frame or a column in a data.frame. These duplicate the attributes present in the original netCDF file.
 1. getIndex: Determine the index in the data.frame corresponding to a specific time.
 1. getNetCDF: The central starting point for all these functions. Provides a data.frame consisting of specified variables and times from the original netCDF file.
@@ -52,3 +54,5 @@
 1. setVariableList: Displays a GUI with variables from a netCDF file, displaying those selected for inclusion in a data.frame and allowing interactive addition and subtraction of variables.
 1. standardVariables: A standard set of variables that can be included in a call to getNetCDF, with optional addition of more variables.
 1. theme_WAC: A ggplot2 theme used by WAC; others may prefer the standard theme for most uses.
+
+* For items marked with an asterisk, see the link at the top of this page.
