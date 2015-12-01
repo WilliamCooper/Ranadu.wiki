@@ -14,6 +14,13 @@ The standard data archives consist of netCDF files that contain a set of measure
 
 1. Miscellaneous functions for analysis: DemingFit(), LagrangeInterpolation(), binStats()
 
+1. Functions to improve measurements: CorrectPitch(), CorrectRoll(), CorrectHeading()
+
 When data.frames are created, global attributes in the netCDF file become attributes of the generated data.frame and variable attributes in the netCDF file are associated with column variables in the data.frame. Other information in the netCDF file is also stored with the data.frame, so the data.frame becomes a full representation of the netCDF file and complete netCDF files can be re-generated from the data.frames. However, usually data.frames are generated with only subsets of the data needed for particular analysis routines. They therefore can be small and suitable for archiving with analysis projects to document the data as used for the project.
 
 Because these functions are assembled into an R package, they each have associated usage information. This wiki is intended to provide additional information regarding the basis for the algorithms used, the limitations of the functions, and more general documentation. Some of the functions (will) have their own pages for this information.
+
+A general reference for the processing algorithms is [this document](https://drive.google.com/open?id=0B1kIUH45ca5Ab2Z6cld1M1cydjA). Many of the algorithms described there have corresponding functions in
+this package that implement the algorithm.
+
+There are two sample datasets included with this package. One is the data.frame "RAFdata", which is an example of the data.frames that these functions expect and generate. The other is a small netCDF file, similar to the format of the data-archive files but much smaller, called "RAFdata.nc". It has variables that correspond to those in the "RAFdata" data.frame.
