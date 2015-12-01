@@ -24,3 +24,5 @@ A general reference for the processing algorithms is [this document](https://dri
 this package that implement the algorithm.
 
 There are two sample datasets included with this package. One is the data.frame "RAFdata", which is an example of the data.frames that these functions expect and generate. The other is a small netCDF file, similar to the format of the data-archive files but much smaller, called "RAFdata.nc". It has variables that correspond to those in the "RAFdata" data.frame.
+
+Some of these functions have back-up documentation in papers, reports, and notes either published or under review.This information will be added here eventually, but for now it is worth noting that the "AMTD-AAC" repository contains documentation relevant to the CorrectPitch(), CorrectRoll(), and CorrectHeading() functions that hold the potential for making significant improvements to the measurements of wind.
